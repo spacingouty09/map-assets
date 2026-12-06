@@ -23,6 +23,14 @@
     {
       "id": "sports",
       "priority": 3,
+      "within": [
+        "way/663629022",
+        "way/514642234"
+      ]
+    },
+    {
+      "id": "sports",
+      "priority": 4,
       "near": {
         "lat": 3.054677,
         "lon": 101.69135,
@@ -33,19 +41,41 @@
       }
     },
     {
+      "id": "campus",
+      "priority": 5,
+      "names": [
+        "IMU University - Technology Park Campus",
+        "IMU University - Technology Park Campus (HIVE 3 & HIVE 4)",
+        "IMU University - Technology Park Campus (HIVE 3)",
+        "IMU University - Technology Park Campus (HIVE 4)"
+      ],
+      "within": [
+        "way/944352528",
+        "way/944352525"
+      ]
+    },
+    {
+      "id": "mranti",
+      "priority": 6,
+      "within": [
+        "way/200888146",
+        "way/135546568"
+      ]
+    },
+    {
       "id": "city",
-      "priority": 4,
+      "priority": 7,
       "precinct": "Bukit Jalil City"
     }
   ],
-  "zoneNotes": "Three building zones (the fourth overview zone, Bukit Jalil Recreational Park, is a green area, not blocks: OSM leisure=park 'Taman Rekreasi Bukit Jalil', way/104732875). (1) Pavilion Bukit Jalil = the OSM building 'Pavilion Bukit Jalil' (way/1010118636, building=retail) and parts inside it; (2) National Sports Complex = the named venues by OSM building name (Unifi Arena, ex-Axiata Arena; the National Squash Centre; Stadium Hoki Nasional; the National Sports Council HQ) plus the building=roof pieces within 460 m of the National Stadium centre (OSM leisure=stadium 'TM Stadium Nasional', way/24691651, has no building tag: its roof and the aquatic centre canopies are mapped as unnamed building=roof pieces); (3) Bukit Jalil City = remaining blocks in the OSM landuse=commercial polygon 'Bukit Jalil City' (way/516568203). Priority decides which rule wins.",
+  "zoneNotes": "Five building zones, picked by the owner on 2026-11-27 (Bukit Jalil Recreational Park and the golf courses are green areas, not blocks). (1) Pavilion Bukit Jalil = OSM building 'Pavilion Bukit Jalil' (way/1010118636) and parts inside it; (2) National Sports Complex = the named venues (Unifi Arena, ex-Axiata Arena; National Squash Centre; Stadium Hoki Nasional; National Sports Council HQ), the blocks inside 'Stadium Hoki 2' (leisure=stadium, way/663629022) and 'Sekolah Sukan Bukit Jalil' (amenity=school, way/514642234), and the building=roof pieces within 460 m of the National Stadium centre (the stadium, the Aquatic Centre canopies and the National Sports Institute are mapped as unnamed roof pieces); (3) campuses = the IMU Technology Park campus buildings by name and the blocks inside OSM amenity=university 'IMU University' (way/944352528) and 'Asia Pacific University of Technology & Innovation' (way/944352525); (4) MRANTI Park = blocks inside OSM landuse=commercial 'Taman Teknologi Malaysia' (way/200888146, now MRANTI Park) and 'Pusat Penyiaran Seluruh Asia' (Astro, way/135546568), i.e. MIMOS, IRIS, Novozymes, the Enterprise and Incubator blocks; (5) Bukit Jalil City = remaining blocks in OSM landuse=commercial 'Bukit Jalil City' (way/516568203), the Signature Shops and the towers round the mall. Priority decides which rule wins (campus before MRANTI, since the IMU campus lies inside the park).",
   "railLines": [
     [
       "sri petaling",
       "lrt"
     ]
   ],
-  "railLineNotes": "The Sri Petaling Line (Line 4, OSM name 'Sri Petaling Line') is the only rail line in this area; it is stored as the area's 'lrt' line so the model draws its viaduct and trains in the LRT slot (a website passes the Line 4 colour as palette.rail.lrt).",
+  "railLineNotes": "The Sri Petaling Line (Line 4, OSM name 'Sri Petaling Line') is the only rail line in this area; it is stored as the area's 'lrt' line so the model draws its viaduct and trains in the LRT slot (a website passes the Line 4 colour as palette.rail.lrt). The Putrajaya Line (MRT Line 12) crosses the east edge since the square grew on 2026-11-27 (Taman Naga Emas PY28 in the north-east, Serdang Raya Utara PY31 in the south-east); it uses the shared py slot.",
   "landmarks": [
     {
       "name": "Unifi Arena",
@@ -88,16 +118,359 @@
     },
     {
       "id": "ARENA",
-      "label": "Axiata Arena (Unifi Arena)",
+      "label": "Unifi Arena (formerly Axiata Arena)",
       "building": "Unifi Arena"
     },
     {
       "id": "PAVILION",
       "label": "Pavilion Bukit Jalil",
       "building": "Pavilion Bukit Jalil"
+    },
+    {
+      "id": "AQUATIC",
+      "label": "National Aquatic Centre",
+      "point": {
+        "lat": 3.055384,
+        "lon": 101.692967
+      },
+      "pointNote": "OSM node 4613379395 leisure=sports_centre \"Pusat Akuatik Nasional\" (name:en National Aquatic Center); its canopies are unnamed building=roof pieces, so it is a point (Geofabrik extract malaysia-singapore-brunei, OSM data as of 2026-10-25, read 2026-11-27)"
+    },
+    {
+      "id": "MSN",
+      "label": "National Sports Council (MSN)",
+      "building": "Majlis Sukan Negara Malaysia"
+    },
+    {
+      "id": "ISN",
+      "label": "National Sports Institute (ISN)",
+      "point": {
+        "lat": 3.052658,
+        "lon": 101.691529
+      },
+      "pointNote": "OSM node 9924537175 \"Institut Sukan Negara Malaysia\" (wikidata Q97207642); no building outline carries the name (Geofabrik extract malaysia-singapore-brunei, OSM data as of 2026-10-25, read 2026-11-27)"
+    },
+    {
+      "id": "BJCITY",
+      "label": "Bukit Jalil City (Signature Shops)",
+      "point": {
+        "lat": 3.051323,
+        "lon": 101.6715
+      },
+      "pointNote": "mean of the 27 nodes of OSM landuse=commercial \"Bukit Jalil City\" (way/516568203), the precinct of the Signature Shops; OSM names no shop block \"Signature\" (Geofabrik extract malaysia-singapore-brunei, OSM data as of 2026-10-25, read 2026-11-27)"
+    },
+    {
+      "id": "PARK",
+      "label": "Bukit Jalil Recreational Park",
+      "point": {
+        "lat": 3.051707,
+        "lon": 101.675619
+      },
+      "pointNote": "mean of the 29 nodes of OSM leisure=park \"Taman Rekreasi Bukit Jalil\" (way/104732875) (Geofabrik extract malaysia-singapore-brunei, OSM data as of 2026-10-25, read 2026-11-27)"
+    },
+    {
+      "id": "TPM",
+      "label": "MRANTI Park (formerly Technology Park Malaysia)",
+      "point": {
+        "lat": 3.049326,
+        "lon": 101.690791
+      },
+      "pointNote": "mean of the 117 nodes of OSM landuse=commercial \"Taman Teknologi Malaysia\" (name:en Technology Park Malaysia, way/200888146), which reaches 101.7048 E, past the east edge of the square (Geofabrik extract malaysia-singapore-brunei, OSM data as of 2026-10-25, read 2026-11-27)"
+    },
+    {
+      "id": "APU",
+      "label": "Asia Pacific University (APU)",
+      "point": {
+        "lat": 3.055753,
+        "lon": 101.699741
+      },
+      "pointNote": "mean of the 7 nodes of OSM amenity=university \"Asia Pacific University of Technology & Innovation\" (way/944352525, 101.6986-101.7009 E): inside the square since it grew east on 2026-11-27 (Geofabrik extract malaysia-singapore-brunei, OSM data as of 2026-10-25, read 2026-11-27)"
+    },
+    {
+      "id": "IMU",
+      "label": "IMU University (Bukit Jalil campus)",
+      "point": {
+        "lat": 3.059796,
+        "lon": 101.687152
+      },
+      "pointNote": "mean of the 16 nodes of OSM amenity=university \"IMU University\" (way/944352528) (Geofabrik extract malaysia-singapore-brunei, OSM data as of 2026-10-25, read 2026-11-27)"
+    },
+    {
+      "id": "IMU-TPM",
+      "label": "IMU University (Technology Park campus)",
+      "building": "IMU University - Technology Park Campus"
+    },
+    {
+      "id": "GOLF",
+      "label": "Bukit Jalil Golf & Country Resort",
+      "point": {
+        "lat": 3.055321,
+        "lon": 101.682108
+      },
+      "pointNote": "mean of the 63 nodes of OSM leisure=golf_course \"Bukit Jalil Golf & Country Resort\" (relation/14149963) (Geofabrik extract malaysia-singapore-brunei, OSM data as of 2026-10-25, read 2026-11-27)"
+    },
+    {
+      "id": "ASTRO",
+      "label": "All Asia Broadcast Centre (Astro)",
+      "point": {
+        "lat": 3.05125,
+        "lon": 101.70005
+      },
+      "pointNote": "centre of OSM way/135546568 \"Pusat Penyiaran Seluruh Asia\" (Geofabrik extract malaysia-singapore-brunei, OSM data as of 2026-10-25, read 2026-11-27); picked by the owner on 2026-11-27"
+    },
+    {
+      "id": "MIMOS",
+      "label": "MIMOS",
+      "point": {
+        "lat": 3.04631,
+        "lon": 101.69656
+      },
+      "pointNote": "centre of OSM way/201431648 \"MIMOS\" (Geofabrik extract malaysia-singapore-brunei, OSM data as of 2026-10-25, read 2026-11-27); picked by the owner on 2026-11-27"
+    },
+    {
+      "id": "IRIS",
+      "label": "IRIS Corporation",
+      "point": {
+        "lat": 3.04823,
+        "lon": 101.6945
+      },
+      "pointNote": "centre of OSM way/192613742 \"IRIS Corporation Berhad\" (Geofabrik extract malaysia-singapore-brunei, OSM data as of 2026-10-25, read 2026-11-27); picked by the owner on 2026-11-27"
+    },
+    {
+      "id": "STANCHART",
+      "label": "Standard Chartered GBS",
+      "point": {
+        "lat": 3.05459,
+        "lon": 101.70421
+      },
+      "pointNote": "centre of OSM way/702957034 \"Wisma Standard Chartered\" (Geofabrik extract malaysia-singapore-brunei, OSM data as of 2026-10-25, read 2026-11-27); picked by the owner on 2026-11-27"
+    },
+    {
+      "id": "NOVOZYMES",
+      "label": "Novozymes",
+      "point": {
+        "lat": 3.04778,
+        "lon": 101.69215
+      },
+      "pointNote": "centre of OSM way/193158633 \"Novozymes\" (Geofabrik extract malaysia-singapore-brunei, OSM data as of 2026-10-25, read 2026-11-27); picked by the owner on 2026-11-27"
+    },
+    {
+      "id": "ENT1",
+      "label": "Enterprise 1 (MRANTI)",
+      "point": {
+        "lat": 3.04806,
+        "lon": 101.68679
+      },
+      "pointNote": "centre of OSM way/200408533 \"Enterprise 1\" (Geofabrik extract malaysia-singapore-brunei, OSM data as of 2026-10-25, read 2026-11-27); picked by the owner on 2026-11-27"
+    },
+    {
+      "id": "INC1",
+      "label": "Incubator 1 (MRANTI)",
+      "point": {
+        "lat": 3.04717,
+        "lon": 101.69049
+      },
+      "pointNote": "centre of OSM way/200408540 \"Incubator 1\" (Geofabrik extract malaysia-singapore-brunei, OSM data as of 2026-10-25, read 2026-11-27); picked by the owner on 2026-11-27"
+    },
+    {
+      "id": "PPP",
+      "label": "Pusat Pengurusan Pengangkutan",
+      "point": {
+        "lat": 3.04909,
+        "lon": 101.70106
+      },
+      "pointNote": "centre of OSM way/201442209 \"Pusat Pengurusan Pengangkutan\" (Geofabrik extract malaysia-singapore-brunei, OSM data as of 2026-10-25, read 2026-11-27); picked by the owner on 2026-11-27"
+    },
+    {
+      "id": "SQUASH",
+      "label": "National Squash Centre",
+      "point": {
+        "lat": 3.05193,
+        "lon": 101.69443
+      },
+      "pointNote": "centre of OSM way/104732878 \"National Squash Centre\" (Geofabrik extract malaysia-singapore-brunei, OSM data as of 2026-10-25, read 2026-11-27); picked by the owner on 2026-11-27"
+    },
+    {
+      "id": "HOCKEY",
+      "label": "National Hockey Stadium",
+      "point": {
+        "lat": 3.05896,
+        "lon": 101.69377
+      },
+      "pointNote": "centre of OSM relation/8553043 (Geofabrik extract malaysia-singapore-brunei, OSM data as of 2026-10-25, read 2026-11-27); picked by the owner on 2026-11-27"
+    },
+    {
+      "id": "HOCKEY2",
+      "label": "National Hockey Stadium 2",
+      "point": {
+        "lat": 3.05881,
+        "lon": 101.69506
+      },
+      "pointNote": "centre of OSM way/663629022 \"Stadium Hoki 2\" (Geofabrik extract malaysia-singapore-brunei, OSM data as of 2026-10-25, read 2026-11-27); picked by the owner on 2026-11-27"
+    },
+    {
+      "id": "SPORTSSCHOOL",
+      "label": "Bukit Jalil Sports School",
+      "point": {
+        "lat": 3.05064,
+        "lon": 101.69489
+      },
+      "pointNote": "centre of OSM way/514642234 \"Sekolah Sukan Bukit Jalil\" (Geofabrik extract malaysia-singapore-brunei, OSM data as of 2026-10-25, read 2026-11-27); picked by the owner on 2026-11-27"
+    },
+    {
+      "id": "AFC",
+      "label": "AFC House",
+      "point": {
+        "lat": 3.05676,
+        "lon": 101.67308
+      },
+      "pointNote": "centre of OSM way/209162133 \"AFC House\" (Geofabrik extract malaysia-singapore-brunei, OSM data as of 2026-10-25, read 2026-11-27); picked by the owner on 2026-11-27"
+    },
+    {
+      "id": "AURORA",
+      "label": "Aurora Place",
+      "point": {
+        "lat": 3.05374,
+        "lon": 101.66957
+      },
+      "pointNote": "centre of OSM way/765829729 \"Aurora Place\" (Geofabrik extract malaysia-singapore-brunei, OSM data as of 2026-10-25, read 2026-11-27); picked by the owner on 2026-11-27"
+    },
+    {
+      "id": "PINNACLE",
+      "label": "Pinnacle Mall",
+      "point": {
+        "lat": 3.06794,
+        "lon": 101.69419
+      },
+      "pointNote": "centre of OSM way/819215415 \"Pinnacle Mall\" (Geofabrik extract malaysia-singapore-brunei, OSM data as of 2026-10-25, read 2026-11-27); picked by the owner on 2026-11-27"
+    },
+    {
+      "id": "MARKETPLACE",
+      "label": "The Market Place OUG",
+      "point": {
+        "lat": 3.07401,
+        "lon": 101.67283
+      },
+      "pointNote": "centre of OSM way/300594564 \"The Market Place\" (Geofabrik extract malaysia-singapore-brunei, OSM data as of 2026-10-25, read 2026-11-27); picked by the owner on 2026-11-27"
+    },
+    {
+      "id": "JALILLINK2",
+      "label": "Jalil Link 2",
+      "point": {
+        "lat": 3.05206,
+        "lon": 101.67956
+      },
+      "pointNote": "centre of OSM way/944352526 \"Jalil Link 2\" (Geofabrik extract malaysia-singapore-brunei, OSM data as of 2026-10-25, read 2026-11-27); picked by the owner on 2026-11-27"
+    },
+    {
+      "id": "EARTH",
+      "label": "The Earth Bukit Jalil",
+      "point": {
+        "lat": 3.04955,
+        "lon": 101.67022
+      },
+      "pointNote": "centre of OSM way/944352523 \"The Earth\" (Geofabrik extract malaysia-singapore-brunei, OSM data as of 2026-10-25, read 2026-11-27); picked by the owner on 2026-11-27"
+    },
+    {
+      "id": "CALVARY",
+      "label": "Calvary Convention Centre",
+      "point": {
+        "lat": 3.05023,
+        "lon": 101.68054
+      },
+      "pointNote": "centre of OSM way/401233353 \"Calvary Convention Centre\" (Geofabrik extract malaysia-singapore-brunei, OSM data as of 2026-10-25, read 2026-11-27); picked by the owner on 2026-11-27"
+    },
+    {
+      "id": "HYATT",
+      "label": "Hyatt Place Kuala Lumpur Bukit Jalil",
+      "point": {
+        "lat": 3.05373,
+        "lon": 101.67088
+      },
+      "pointNote": "centre of OSM way/1081868411 \"Hyatt Place\" (Geofabrik extract malaysia-singapore-brunei, OSM data as of 2026-10-25, read 2026-11-27); picked by the owner on 2026-11-27"
+    },
+    {
+      "id": "COLUMBIA",
+      "label": "Columbia Asia Hospital Bukit Jalil",
+      "point": {
+        "lat": 3.05863,
+        "lon": 101.68753
+      },
+      "pointNote": "centre of OSM way/1111716120 \"Columbia Asia Bukit Jalil\" (Geofabrik extract malaysia-singapore-brunei, OSM data as of 2026-10-25, read 2026-11-27); picked by the owner on 2026-11-27"
+    },
+    {
+      "id": "KINGSGATE",
+      "label": "Kingsgate International School",
+      "point": {
+        "lat": 3.04408,
+        "lon": 101.69128
+      },
+      "pointNote": "centre of OSM node/7100687912 \"Kingsgate International School\" (Geofabrik extract malaysia-singapore-brunei, OSM data as of 2026-10-25, read 2026-11-27); picked by the owner on 2026-11-27"
+    },
+    {
+      "id": "SMKBJ",
+      "label": "SMK Bukit Jalil",
+      "point": {
+        "lat": 3.05046,
+        "lon": 101.68612
+      },
+      "pointNote": "centre of OSM way/1087663269 \"Sekolah Menengah Kebangsaan Bukit Jalil\" (Geofabrik extract malaysia-singapore-brunei, OSM data as of 2026-10-25, read 2026-11-27); picked by the owner on 2026-11-27"
+    },
+    {
+      "id": "IWK",
+      "label": "Indah Water Training Centre",
+      "point": {
+        "lat": 3.06015,
+        "lon": 101.70081
+      },
+      "pointNote": "centre of OSM way/619147827 \"Indah Water Training Centre\" (Geofabrik extract malaysia-singapore-brunei, OSM data as of 2026-10-25, read 2026-11-27); picked by the owner on 2026-11-27"
+    },
+    {
+      "id": "POLICE",
+      "label": "Bukit Jalil Police Station",
+      "point": {
+        "lat": 3.0522,
+        "lon": 101.66705
+      },
+      "pointNote": "centre of OSM way/966945534 \"Balai Polis Bukit Jalil\" (Geofabrik extract malaysia-singapore-brunei, OSM data as of 2026-10-25, read 2026-11-27); picked by the owner on 2026-11-27"
+    },
+    {
+      "id": "BOMBA",
+      "label": "Bukit Jalil Fire Station",
+      "point": {
+        "lat": 3.05124,
+        "lon": 101.66725
+      },
+      "pointNote": "centre of OSM way/966945533 \"Balai Bomba dan Penyelamat Bukit Jalil\" (Geofabrik extract malaysia-singapore-brunei, OSM data as of 2026-10-25, read 2026-11-27); picked by the owner on 2026-11-27"
+    },
+    {
+      "id": "KOMANWEL",
+      "label": "Bukit Komanwel",
+      "point": {
+        "lat": 3.05981,
+        "lon": 101.68946
+      },
+      "pointNote": "centre of OSM way/104732843 \"Bukit Komanwel\" (Geofabrik extract malaysia-singapore-brunei, OSM data as of 2026-10-25, read 2026-11-27); picked by the owner on 2026-11-27"
+    },
+    {
+      "id": "BSPARK",
+      "label": "Bukit Serdang Recreational Park",
+      "point": {
+        "lat": 3.04277,
+        "lon": 101.69833
+      },
+      "pointNote": "centre of OSM way/749952952 \"Taman Rekreasi Kawasan Perindustrian Bukit Serdang\" (Geofabrik extract malaysia-singapore-brunei, OSM data as of 2026-10-25, read 2026-11-27); picked by the owner on 2026-11-27"
+    },
+    {
+      "id": "OUG",
+      "label": "Taman OUG",
+      "point": {
+        "lat": 3.07388,
+        "lon": 101.67161
+      },
+      "pointNote": "centre of OSM node/4892687180 \"Taman OUG\" (Geofabrik extract malaysia-singapore-brunei, OSM data as of 2026-10-25, read 2026-11-27); picked by the owner on 2026-11-27"
     }
   ],
-  "anchorNotes": "STADIUM is a point (the stadium has no building outline in OSM). Routes snap to the nearest mapped pedestrian node (≤ 25 m warning in the log).",
+  "anchorNotes": "STADIUM is a point (the stadium has no building outline in OSM). Routes snap to the nearest mapped pedestrian node (≤ 25 m warning in the log). The places pinned on the map (added 2026-11-27): the National Aquatic Centre, the National Sports Council (MSN, its OSM building) and the National Sports Institute (ISN), Bukit Jalil City, Bukit Jalil Recreational Park, Technology Park Malaysia, APU (just outside the square, east), IMU University (both campuses) and the Bukit Jalil golf club. Unifi Arena is the renamed Axiata Arena (OSM old_name, way/24691653), so ARENA covers both names; STADIUM is the National Stadium. Added 2026-11-27 from the owner-picked candidate list: points at the centre of each OSM object. TPM is labelled MRANTI Park, its current name (the OSM landuse still reads Taman Teknologi Malaysia). Left out at the owner's request: Endah Parade and the Sri Petaling places (lower priority); The Park condos are not labelled. Added 2026-11-27 from the owner-picked candidate list: points at the centre of each OSM object. TPM is labelled MRANTI Park, its current name (the OSM landuse still reads Taman Teknologi Malaysia). Left out at the owner's request: Endah Parade and the Sri Petaling places (lower priority); The Park condos are not labelled. The mosques and temples on the list (MIMOS Mosque, Masjid Al-Islah, Sri Maha Mariamman Temple, Sri Nava Sakthi Durgai Amman Temple) are labelled by the worship layer, and Serdang Raya Utara (PY31) as a station, so they have no anchor.",
   "routes": [
     [
       "leg1",
@@ -139,10 +512,78 @@
     ]
   ],
   "railLengths": [
-    "lrt"
+    "lrt",
+    "py"
   ],
   "model": {
     "lrtStop": "SP17"
   },
-  "modelNotes": "The Sri Petaling Line runs on a viaduct here; trains stop at Bukit Jalil (SP17), next to the stadium."
+  "modelNotes": "The Sri Petaling Line runs on a viaduct here; trains stop at Bukit Jalil (SP17), next to the stadium.",
+  "estimatedParts": [
+    {
+      "outline": "way/765829731",
+      "podium": {
+        "heightM": 21,
+        "levels": 6,
+        "note": "podium of The Park Sky Residence: 6 storeys of car park with shops (residences start at level 7, PropertyGuru review https://www.propertyguru.com.my/new-property-launch/reviews/park-sky-residence-bukit-jalil-city-114319, fetched 2026-11-27) x 3.5 m"
+      },
+      "note": "estimated: OSM way/765829731 is one 4-node outline with no building:parts; the four towers (A-D, PropertyGuru and CTBUH) stand in a row along it, as seen on Esri World Imagery (2026-11-27). Evenly spaced 50 m x 38 m rectangles; which end is A is not known",
+      "towers": [
+        {
+          "id": "A",
+          "along": 0.14,
+          "across": 0.5,
+          "lengthM": 50,
+          "widthM": 38
+        },
+        {
+          "id": "B",
+          "along": 0.38,
+          "across": 0.5,
+          "lengthM": 50,
+          "widthM": 38
+        },
+        {
+          "id": "C",
+          "along": 0.62,
+          "across": 0.5,
+          "lengthM": 50,
+          "widthM": 38
+        },
+        {
+          "id": "D",
+          "along": 0.86,
+          "across": 0.5,
+          "lengthM": 50,
+          "widthM": 38
+        }
+      ]
+    },
+    {
+      "outline": "way/865835428",
+      "podium": {
+        "heightM": 21,
+        "levels": 6,
+        "note": "podium of The Park 2 taken as 6 storeys x 3.5 m like its neighbour The Park Sky Residence (same developer, same row); not cited"
+      },
+      "note": "estimated: OSM way/865835428 is one L-shaped outline with no building:parts; The Park 2 has two towers (StarProperty, 2021-11), seen as two dark tower bodies on Esri World Imagery (2026-11-27). 36 m x 32 m rectangles; which tower is the 52-storey one is not known",
+      "towers": [
+        {
+          "id": "1",
+          "along": 0.23,
+          "across": 0.6,
+          "lengthM": 36,
+          "widthM": 32
+        },
+        {
+          "id": "2",
+          "along": 0.75,
+          "across": 0.35,
+          "lengthM": 36,
+          "widthM": 32
+        }
+      ]
+    }
+  ],
+  "estimatedPartsNotes": "The Park Sky Residence (OSM \"The Park Bukit Jalil\") and The Park 2 are drawn as a 6-storey podium plus their towers (four and two) instead of one block each. Tower heights are cited in sources/height-sources.json by id (way/765829731#A..D, way/865835428#1..2). Neither is labelled on the site (owner, 2026-11-27)."
 }

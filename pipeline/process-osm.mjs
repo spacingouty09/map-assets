@@ -200,6 +200,30 @@ function processArea(id) {
     pushB(p, pi, { part: true });
   }
 
+  // ---------- estimated parts (rules.estimatedParts) ----------
+  // Where OSM draws a multi-tower complex as one outline with no building:parts, the outline becomes the podium and
+  // each tower is a rectangle placed by fractions of the outline's box along its longest edge. Positions and sizes are
+  // estimates (heightSource 'estimate'); a tower's height can still be cited in height-sources.json by its id
+  // "<outline id>#<tower id>" (osmIds).
+  for (const ep of rules.estimatedParts ?? []) {
+    const b = buildings.find((x) => x.id === ep.outline);
+    if (!b) { console.warn(`[${id}] estimatedParts: outline not found:`, ep.outline); continue; }
+    const r = b.ring; let best = null;
+    for (let i = 0; i < r.length; i++) { const p = r[i], q = r[(i + 1) % r.length]; const l = Math.hypot(q[0] - p[0], q[1] - p[1]); if (!best || l > best.l) best = { l, ux: (q[0] - p[0]) / l, uy: (q[1] - p[1]) / l }; }
+    const { ux, uy } = best; const vx = -uy, vy = ux;
+    const ss = r.map((p) => p[0] * ux + p[1] * uy), ts = r.map((p) => p[0] * vx + p[1] * vy);
+    const s0 = Math.min(...ss), s1 = Math.max(...ss), t0 = Math.min(...ts), t1 = Math.max(...ts);
+    Object.assign(b, { height: r1(ep.podium.heightM), minHeight: 0, levels: ep.podium.levels ?? null, heightSource: 'estimate', heightNote: `estimate: ${ep.podium.note}` });
+    for (const tw of ep.towers) {
+      const s = s0 + tw.along * (s1 - s0), t = t0 + tw.across * (t1 - t0), L = tw.lengthM / 2, W = tw.widthM / 2;
+      const ring = [[-L, -W], [L, -W], [L, W], [-L, W]].map(([a, c]) => [s * ux + t * vx + a * ux + c * vx, s * uy + t * vy + a * uy + c * vy]);
+      buildings.push({ id: `${ep.outline}#${tw.id}`, name: null, type: b.type, part: true, parent: b.id,
+        height: r1(tw.heightM ?? estimate({ building: b.type })), minHeight: 0, levels: null, heightSource: 'estimate',
+        heightNote: `estimate: tower ${tw.id}, position and footprint ${ep.note}`, precinct: b.precinct, station: null,
+        area: Math.round(tw.lengthM * tw.widthM), c: [r1(s * ux + t * vx), r1(s * uy + t * vy)], ring: rnd(ring) });
+    }
+  }
+
   // ---------- cited heights (sources/height-sources.json, see the area's height-sources.md) ----------
   const HS = readJson(dir('sources/height-sources.json'), { fetched: null, storeyHeights: { default: LEVEL_H }, buildings: [] });
   const citedLog = [];
@@ -231,12 +255,15 @@ function processArea(id) {
   // zone.near: blocks of the given OSM building types within radiusM of a point (e.g. the National Stadium roof, mapped as
   // hundreds of unnamed building=roof pieces under a leisure=stadium outline that has no building tag)
   // zone.ids: unnamed blocks by OSM id (an outline also takes the building:parts drawn in its place)
-  const zoneRules = (rules.zones ?? []).map((z) => ({ ...z, nameSet: new Set(z.names ?? []), idSet: new Set(z.ids ?? []), nearPt: z.near ? proj(z.near) : null }));
+  // zone.within: blocks whose centre lies inside any of the given OSM areas (e.g. a campus or a business park drawn as
+  // amenity=university or landuse=commercial; the area itself has no building tag)
+  const areaRings = (oid) => { const e = els.find((x) => `${x.type}/${x.id}` === oid); if (!e) { console.warn(`[${id}] zone.within: ${oid} not found`); return []; } return elRings(e).map((g) => dropClosing(g.map(proj))).filter((r) => r.length >= 3); };
+  const zoneRules = (rules.zones ?? []).map((z) => ({ ...z, nameSet: new Set(z.names ?? []), idSet: new Set(z.ids ?? []), nearPt: z.near ? proj(z.near) : null, rings: (z.within ?? []).flatMap(areaRings) }));
   const isNear = (zr, b) => !!zr.nearPt && (!zr.near.types || zr.near.types.includes(b.type)) && Math.hypot(b.c[0] - zr.nearPt[0], b.c[1] - zr.nearPt[1]) <= zr.near.radiusM;
   const byPriority = zoneRules.slice().sort((a, b) => (a.priority ?? 0) - (b.priority ?? 0));
   for (const b of buildings) {
     const parentName = b.parent ? outlineName.get(b.parent) : null;
-    const z = byPriority.find((zr) => (zr.names && (zr.nameSet.has(b.name) || zr.nameSet.has(parentName))) || zr.idSet.has(b.id) || (b.parent && zr.idSet.has(b.parent)) || (zr.precinct && b.precinct === zr.precinct) || isNear(zr, b));
+    const z = byPriority.find((zr) => (zr.names && (zr.nameSet.has(b.name) || zr.nameSet.has(parentName))) || zr.idSet.has(b.id) || (b.parent && zr.idSet.has(b.parent)) || (zr.precinct && b.precinct === zr.precinct) || isNear(zr, b) || zr.rings.some((r) => inside(b.c, r)));
     b.zone = z ? z.id : null;
   }
   // footprint per zone: union of block footprints rasterised on a 1 m grid (overlapping parts counted once)
@@ -359,7 +386,7 @@ function processArea(id) {
     if (e.type === 'way' && e.geometry && t.waterway) {
       for (const seg of clipLine(e.geometry.map(proj))) waterLines.push({ id: e.id, kind: t.waterway, name: t['name:en'] || t.name || null, width: num(t.width), pts: rnd(seg) });
     }
-    const isWater = t.natural === 'water'; const isGreen = ['park', 'garden'].includes(t.leisure) || ['grass', 'recreation_ground'].includes(t.landuse);
+    const isWater = t.natural === 'water'; const isGreen = ['park', 'garden', 'golf_course'].includes(t.leisure) || ['grass', 'recreation_ground'].includes(t.landuse);
     if (isWater || isGreen) {
       for (const g of elRings(e)) {
         const ring = clipPolygon(dropClosing(g.map(proj))); if (ring.length < 3) continue;

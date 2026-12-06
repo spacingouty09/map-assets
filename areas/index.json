@@ -3,26 +3,31 @@
   "id": "bukit-jalil",
   "name": "Bukit Jalil Sports City",
   "kind": "signature",
-  "summary": "Bukit Jalil sports city: the National Sports Complex (National Stadium, Axiata Arena, the National Aquatic Centre), Pavilion Bukit Jalil and Bukit Jalil City, and Bukit Jalil Recreational Park, along the Sri Petaling Line (Bukit Jalil, Awan Besar, Muhibbah).",
+  "summary": "Bukit Jalil sports city: the National Sports Complex (National Stadium, Unifi Arena, the National Aquatic Centre), Pavilion Bukit Jalil and Bukit Jalil City, Bukit Jalil Recreational Park and the golf club, the National Sports Council and Institute, MRANTI Park (Technology Park Malaysia) and the IMU and APU campuses, along the Sri Petaling Line (Bukit Jalil, Awan Besar, Muhibbah, Sri Petaling) with the Putrajaya Line at the east edge (Serdang Raya Utara).",
   "center": {
    "lat": 3.056,
-   "lon": 101.678
+   "lon": 101.682
   },
-  "halfSizeM": 1800,
+  "halfSizeM": 2750,
   "bbox": {
-   "south": 3.03983,
-   "west": 101.661807,
-   "north": 3.07217,
-   "east": 101.694193
+   "south": 3.031296,
+   "west": 101.657261,
+   "north": 3.080704,
+   "east": 101.706739
   },
   "stations": [
+   "PY28",
+   "PY31",
    "SP17",
    "SP18",
    "SP19",
    "SP20"
   ],
   "lines": [
-   "lrt"
+   "erl",
+   "ktm",
+   "lrt",
+   "py"
   ]
  },
  {

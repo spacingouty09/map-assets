@@ -1,14 +1,109 @@
 {
   "fetched": "2026-10-12",
-  "storeyHeights": { "default": 3.5, "mall": 5.0 },
+  "storeyHeights": {
+    "default": 3.5,
+    "mall": 5
+  },
   "notes": "Only values found on pages fetched on the date above. 'floors' = stated storey count, converted with storeyHeights (3.5 m default, 5.0 m for mall retail floors - an assumption of this study, as for Mid Valley and KLCC). No stated metre heights were found for Bukit Jalil buildings. Under-construction towers (OSM building=construction) are cited so the model can draw them; websites show them as planned ghost massing (see facts.json 'planned').",
   "buildings": [
-    { "osmName": "Pavilion Bukit Jalil", "value": 5, "unit": "floors", "use": "mall", "publisher": "Wikipedia – Pavilion Bukit Jalil", "url": "https://en.wikipedia.org/wiki/Pavilion_Bukit_Jalil", "note": "\"Floors: 5 (mall), 2 (basement carpark)\". OSM building:levels 4." },
-    { "osmName": "Hyatt Place", "value": 14, "unit": "floors", "publisher": "EdgeProp – Hyatt Place Kuala Lumpur, Bukit Jalil to open by mid-2023 (29 Aug 2022)", "url": "https://www.edgeprop.my/content/1903498/hyatt-place-kuala-lumpur-bukit-jalil-open-mid-2023", "note": "\"a 14-storey block featuring a total of 250 hotel rooms\". The architect (NRY) says 15 floors; the lower figure is used." },
-    { "osmName": "The Park Bukit Jalil", "value": 46, "unit": "floors", "publisher": "PropertyGuru – Park Sky Residence, Bukit Jalil City review", "url": "https://www.propertyguru.com.my/bm/perumahan-baru/review/park-sky-residence-bukit-jalil-city-114319", "note": "MATCH ASSUMED: OSM 'The Park Bukit Jalil' (way/765829731, Bukit Jalil City) taken to be Malton's The Park Sky Residence: towers A and D 40 storeys, B and C 46. OSM draws one outline, so it is drawn at the taller towers' count; verify." },
-    { "osmName": "The Link 2", "value": 36, "unit": "floors", "publisher": "PropertyGuru – Park Sky Residence review (comparison table: The Link2 Residences@BJ)", "url": "https://www.propertyguru.com.my/bm/perumahan-baru/review/park-sky-residence-bukit-jalil-city-114319", "note": "\"2 blocks, 32 and 36 storeys\". One OSM outline (way/944352527); drawn at the taller block's count." },
-    { "osmName": "Park Green @ Bukit Jalil City (The Park 3)", "value": 47, "unit": "floors", "publisher": "Park Green Pavilion Bukit Jalil (project site, Malton)", "url": "https://parkgreenpavilion.com.my/", "note": "PLANNED / under construction (OSM building=construction). \"47-story structure\", two towers, 453 units." },
-    { "osmName": "The Vividz @ Bukit Jalil", "value": 57, "unit": "floors", "publisher": "EXSIM new project page – The Vividz Bukit Jalil", "url": "https://newproject-exsim.com/thevividz/", "note": "PLANNED / under construction (OSM building=construction). \"Total Storeys: 57\", two towers, est. completion 2029 Q2." },
-    { "osmName": "Veladaz Residences @ Bukit Jalil", "value": 42, "unit": "floors", "publisher": "EXSIM new project page – Veladaz Residences", "url": "https://newproject-exsim.com/veladazresidences/", "note": "PLANNED / under construction (OSM building=construction). \"Total Storeys: 42\", 508 units, est. completion 2027 Q3." }
+    {
+      "osmName": "Pavilion Bukit Jalil",
+      "value": 5,
+      "unit": "floors",
+      "use": "mall",
+      "publisher": "Wikipedia – Pavilion Bukit Jalil",
+      "url": "https://en.wikipedia.org/wiki/Pavilion_Bukit_Jalil",
+      "note": "\"Floors: 5 (mall), 2 (basement carpark)\". OSM building:levels 4."
+    },
+    {
+      "osmName": "Hyatt Place",
+      "value": 14,
+      "unit": "floors",
+      "publisher": "EdgeProp – Hyatt Place Kuala Lumpur, Bukit Jalil to open by mid-2023 (29 Aug 2022)",
+      "url": "https://www.edgeprop.my/content/1903498/hyatt-place-kuala-lumpur-bukit-jalil-open-mid-2023",
+      "note": "\"a 14-storey block featuring a total of 250 hotel rooms\". The architect (NRY) says 15 floors; the lower figure is used."
+    },
+    {
+      "publisher": "CTBUH Skyscraper Center – The Park Sky Residence (complex)",
+      "url": "https://www.skyscrapercenter.com/complex/5470",
+      "fetched": "2026-11-27",
+      "unit": "m",
+      "label": "The Park Sky Residence towers A and D",
+      "osmIds": [
+        "way/765829731#A",
+        "way/765829731#D"
+      ],
+      "value": 137,
+      "note": "Towers A and D 137 m (40 storeys). The towers are estimated rectangles on the OSM outline way/765829731 (rules.json estimatedParts); which end tower is A is not known, so the two shorter towers are put at the ends (A and B mirror C and D, PropertyGuru review)."
+    },
+    {
+      "publisher": "CTBUH Skyscraper Center – The Park Sky Residence (complex)",
+      "url": "https://www.skyscrapercenter.com/complex/5470",
+      "fetched": "2026-11-27",
+      "unit": "m",
+      "label": "The Park Sky Residence towers B and C",
+      "osmIds": [
+        "way/765829731#B",
+        "way/765829731#C"
+      ],
+      "value": 157,
+      "note": "Towers B and C 157 m (46 storeys), the two middle towers (see A and D)."
+    },
+    {
+      "osmName": "The Link 2",
+      "value": 36,
+      "unit": "floors",
+      "publisher": "PropertyGuru – Park Sky Residence review (comparison table: The Link2 Residences@BJ)",
+      "url": "https://www.propertyguru.com.my/bm/perumahan-baru/review/park-sky-residence-bukit-jalil-city-114319",
+      "note": "\"2 blocks, 32 and 36 storeys\". One OSM outline (way/944352527); drawn at the taller block's count."
+    },
+    {
+      "osmName": "Park Green @ Bukit Jalil City (The Park 3)",
+      "value": 47,
+      "unit": "floors",
+      "publisher": "Park Green Pavilion Bukit Jalil (project site, Malton)",
+      "url": "https://parkgreenpavilion.com.my/",
+      "note": "PLANNED / under construction (OSM building=construction). \"47-story structure\", two towers, 453 units."
+    },
+    {
+      "osmName": "The Vividz @ Bukit Jalil",
+      "value": 57,
+      "unit": "floors",
+      "publisher": "EXSIM new project page – The Vividz Bukit Jalil",
+      "url": "https://newproject-exsim.com/thevividz/",
+      "note": "PLANNED / under construction (OSM building=construction). \"Total Storeys: 57\", two towers, est. completion 2029 Q2."
+    },
+    {
+      "osmName": "Veladaz Residences @ Bukit Jalil",
+      "value": 42,
+      "unit": "floors",
+      "publisher": "EXSIM new project page – Veladaz Residences",
+      "url": "https://newproject-exsim.com/veladazresidences/",
+      "note": "PLANNED / under construction (OSM building=construction). \"Total Storeys: 42\", 508 units, est. completion 2027 Q3."
+    },
+    {
+      "publisher": "StarProperty – Malton hands over keys to homeowners of The Park 2 Pavilion Bukit Jalil",
+      "url": "https://www.starproperty.my/news/property-news/malton-hands-over-keys-to-homeowners-of-the-park-2-pavilion-bukit-jalil-/121879",
+      "fetched": "2026-11-27",
+      "unit": "floors",
+      "label": "The Park 2 tower 1",
+      "osmIds": [
+        "way/865835428#1"
+      ],
+      "value": 52,
+      "note": "\"two residential towers of 52 and 50 storeys\". Towers are estimated rectangles on OSM way/865835428 (rules.json estimatedParts); which is the 52-storey one is not known."
+    },
+    {
+      "publisher": "StarProperty – Malton hands over keys to homeowners of The Park 2 Pavilion Bukit Jalil",
+      "url": "https://www.starproperty.my/news/property-news/malton-hands-over-keys-to-homeowners-of-the-park-2-pavilion-bukit-jalil-/121879",
+      "fetched": "2026-11-27",
+      "unit": "floors",
+      "label": "The Park 2 tower 2",
+      "osmIds": [
+        "way/865835428#2"
+      ],
+      "value": 50,
+      "note": "The 50-storey tower of the pair (see tower 1)."
+    }
   ]
 }
