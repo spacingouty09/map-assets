@@ -30,7 +30,7 @@ const query = `[out:json][timeout:120];
   way["aeroway"~"^(runway|taxiway|apron)$"](${b});
   relation["aeroway"="apron"](${b});
   way["highway"="raceway"](${b});
-  way["leisure"~"^(park|garden)$"](${b});
+  nwr["leisure"~"^(park|garden|golf_course)$"](${b});
   way["landuse"~"^(grass|recreation_ground)$"](${b});
   way["landuse"]["name"](${b});
   relation["landuse"]["name"](${b});
@@ -44,6 +44,8 @@ const query = `[out:json][timeout:120];
   nwr["tourism"~"(^|;) *(attraction|museum|gallery|aquarium|zoo|theme_park) *(;|$)"]["name"](${b});
   nwr["amenity"~"(^|;) *(theatre|cinema|arts_centre|exhibition_centre|conference_centre|library) *(;|$)"]["name"](${b});
   nwr["shop"~"(^|;) *(mall|department_store) *(;|$)"]["name"](${b});
+  nwr["amenity"~"^(university|college|school)$"]["name"](${b});
+  nwr["leisure"~"^(stadium|sports_centre)$"]["name"](${b});
 );
 out body geom;`;
 

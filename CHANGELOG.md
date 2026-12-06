@@ -2,6 +2,14 @@
 
 Versions follow [CONTRIBUTING.md § 5](CONTRIBUTING.md#5-release-maintainers-after-merge): while 0.x, a minor bump means websites must adapt; a patch is data or content only.
 
+## v0.4.1 (2026-12-06)
+
+Bukit Jalil grows into a full spot: more places, two more building zones, towers for the condos by Pavilion Bukit Jalil, and the Putrajaya Line at its east edge. Same API and JSON shape (new values and optional rules only), so websites need not change code.
+
+- **Spot `bukit-jalil`:** study square grown from 3.6 km to 5.5 km (centre 3.056 N, 101.682 E) so APU, all of MRANTI Park (ex-Technology Park Malaysia) and the places the owner picked at the edges fit; re-pulled from Overpass (OSM data as of 2026-11-27). 45 anchors (was 6): the sports venues, the National Sports Council and Institute, Bukit Jalil City, the park and golf club, MRANTI Park and the companies in it (Astro, MIMOS, IRIS, Novozymes, the Enterprise and Incubator blocks), the IMU and APU campuses, malls, hotels, schools, the hospital, police and fire stations. The golf courses are green areas. Five building zones: `pavilion`, `sports`, `city`, and new `mranti` and `campus`. The Putrajaya Line (`py`) and its stations PY28 and PY31 are inside the square; `meta.railLengthsM` gains `py`.
+- **The Park towers:** The Park Sky Residence and The Park 2 were single OSM outlines; they are now drawn as a podium plus four and two towers (building parts with ids `way/<id>#<tower>`), with tower heights cited (CTBUH; Malton via StarProperty) and positions flagged as estimates.
+- **Pipeline:** rules.json `estimatedParts` (split a multi-tower outline into a podium and estimated tower rectangles), zone rule `within` (colour the blocks inside OSM areas such as a campus or a business park), `leisure=golf_course` counts as green, and the Overpass query adds named `amenity=university|college|school` and `leisure=stadium|sports_centre` areas. Other spots were not re-pulled; their data is unchanged.
+
 ## v0.4.0 (2026-11-24)
 
 The street map and rail of the whole Klang Valley, with a coarse backdrop out to the horizon, for full-screen backgrounds. Additive (a new region, an optional loader argument, optional meta and data fields, a new model method), but it widens the public API, so it is a minor version; websites need not change code.

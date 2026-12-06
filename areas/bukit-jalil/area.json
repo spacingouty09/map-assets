@@ -2,8 +2,11 @@
   "id": "bukit-jalil",
   "name": "Bukit Jalil Sports City",
   "kind": "signature",
-  "summary": "Bukit Jalil sports city: the National Sports Complex (National Stadium, Axiata Arena, the National Aquatic Centre), Pavilion Bukit Jalil and Bukit Jalil City, and Bukit Jalil Recreational Park, along the Sri Petaling Line (Bukit Jalil, Awan Besar, Muhibbah).",
-  "center": { "lat": 3.056, "lon": 101.678 },
-  "halfSizeM": 1800,
-  "notes": "Study area: 3.6 km x 3.6 km, wider than the other spots because the sports city is spread out. The centre sits between Muhibbah LRT (west, ≈101.6634) and the National Sports Complex (east: National Stadium ≈101.6914, Axiata Arena ≈101.6935, Pusat Akuatik Nasional ≈101.6930), so both ends fit with a margin; Pavilion Bukit Jalil / Bukit Jalil City (≈3.051) and Taman Rekreasi Bukit Jalil (≈3.053) lie in the southern half (Nominatim geocodes of the OpenStreetMap objects, 2026-10-12)."
+  "summary": "Bukit Jalil sports city: the National Sports Complex (National Stadium, Unifi Arena, the National Aquatic Centre), Pavilion Bukit Jalil and Bukit Jalil City, Bukit Jalil Recreational Park and the golf club, the National Sports Council and Institute, MRANTI Park (Technology Park Malaysia) and the IMU and APU campuses, along the Sri Petaling Line (Bukit Jalil, Awan Besar, Muhibbah, Sri Petaling) with the Putrajaya Line at the east edge (Serdang Raya Utara).",
+  "center": {
+    "lat": 3.056,
+    "lon": 101.682
+  },
+  "halfSizeM": 2750,
+  "notes": "Study area: 5.5 km x 5.5 km, grown on 2026-11-27 from 3.6 km centred on 101.678 in three steps as the owner picked places: east so the APU campus (OSM way/944352525, 101.6986-101.7009 E) gets its blocks; to 2.6 km either side of the centre so the edge places fit (Serdang Raya Utara MRT, PY31, ≈101.7049 E; Wisma Standard Chartered ≈101.7042 E; Sri Maha Mariamman Temple ≈101.6596 E); and to 2.75 km so all of MRANTI Park (OSM way/200888146, east end 101.7048 E) sits inside with a margin. Wider than the other spots because the sports city is spread out. The centre sits between Muhibbah LRT (west, ≈101.6634) and the National Sports Complex (east: National Stadium ≈101.6914, Unifi Arena ≈101.6935, Pusat Akuatik Nasional ≈101.6930); Pavilion Bukit Jalil / Bukit Jalil City (≈3.051) and Taman Rekreasi Bukit Jalil (≈3.053) lie in the southern half (Nominatim geocodes of the OpenStreetMap objects, 2026-10-12; edge places from the Geofabrik extract, OSM data as of 2026-10-25)."
 }
